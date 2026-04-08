@@ -19,7 +19,7 @@ public class Main {
           // Wait for connection from client
              ExecutorService executorService= Executors.newFixedThreadPool(2);
 
-            for(int i=0;i<2;i++) {
+           while(!serverSocket.isClosed()) {
 
                 executorService.submit(()-> {
 
