@@ -48,7 +48,7 @@ public class Main {
           // ensures that we don't run into 'Address already in use' errors
           serverSocket.setReuseAddress(true);
           // Wait for connection from client
-             ExecutorService executorService= Executors.newFixedThreadPool(2);
+             ExecutorService executorService= Executors.newCachedThreadPool();
 
 
 
