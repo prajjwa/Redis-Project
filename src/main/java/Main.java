@@ -1,6 +1,4 @@
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.PrintWriter;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -21,11 +19,23 @@ public class Main {
           // Wait for connection from client.
           clientSocket = serverSocket.accept();
 
-         OutputStream outputStream=clientSocket.getOutputStream();
+          InputStream inputStream=clientSocket.getInputStream();
 
-            PrintWriter out=new PrintWriter(outputStream,true);
+          BufferedReader bufferedReader=new BufferedReader(new InputStreamReader(inputStream));
 
-            out.println("+PONG\r");
+          String message;
+
+          OutputStream outputStream=clientSocket.getOutputStream();
+
+          PrintWriter out=new PrintWriter(outputStream,true);
+
+          while((message=bufferedReader.readLine())!=null)
+          {
+              if(message.equals("PING")){
+                  out.println("+PONG\r");
+              }
+
+          }
 
         } catch (IOException e) {
           System.out.println("IOException: " + e.getMessage());
