@@ -25,8 +25,8 @@ public class Main {
 
             PrintWriter out=new PrintWriter(outputStream,true);
 
-            out.println("+PONG\r\n");
-            
+            out.println("+PONG\r");
+
         } catch (IOException e) {
           System.out.println("IOException: " + e.getMessage());
         } finally {
